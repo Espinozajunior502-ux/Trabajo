@@ -353,6 +353,25 @@ table.t tfoot td{font-weight:700;border-bottom:0}
  #printArea .fir span{display:block;border-top:1px solid #000;margin-bottom:4px}
  @page{size:A4 landscape;margin:10mm}
 }
+
+/* v1.1: Hoy compacto */
+.big1{width:100%;min-height:58px;font-size:17px;border-radius:18px;margin-bottom:10px}
+.minis{display:flex;gap:8px;margin-bottom:6px}
+.minis button{flex:1;min-width:0;min-height:44px;border-radius:14px;background:var(--card);box-shadow:0 1px 3px rgba(24,44,34,.12);font-weight:650;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:2px;padding:6px 8px;line-height:1.15}
+html[data-t=dark] .minis button{background:var(--btn)}
+.minis .ic{width:18px;height:18px;flex:none;color:var(--leaf)}
+.pr{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;margin:8px 0;background:var(--card);border-radius:18px;box-shadow:0 1px 3px rgba(24,44,34,.1);cursor:pointer;min-height:64px}
+html[data-t=dark] .pr{background:var(--panel)}
+.pr:active{transform:scale(.99)}
+.pr-a{flex:1;min-width:0}
+.pr-a b{display:block;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-a small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.pr-a small .ic{width:13px;height:13px;margin-right:2px}
+.pr-a .chip{font-size:12px;padding:1px 9px}
+.pr-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;color:var(--leaf);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr-h small{font-family:'Barlow',sans-serif;font-size:13px;color:var(--mut);margin-left:2px;font-weight:600}
+.pr .btn.sm{flex:none;min-width:86px}
+summary.hs .ic{margin-right:8px}
 </style></head>
 <body class="loading">
 <div id="loadMsg" class="show" role="status" aria-live="polite"><div class="ld-mid">
@@ -366,7 +385,7 @@ table.t tfoot td{font-weight:700;border-bottom:0}
 <div id="menuPanel" hidden>
 <button onclick="setNombre()">Mi nombre</button>
 <button id="btnTema" onclick="cycleTheme(this)">Tema: automático</button>
-<button onclick="setTab('inf')">Respaldo, informe y ajustes</button>
+<button onclick="setTab('inf')">Respaldo y ajustes</button>
 <button onclick="openAbout()">Acerca de</button>
 </div></div></header>
 <div id="spaceBanner" hidden></div>
@@ -383,7 +402,7 @@ table.t tfoot td{font-weight:700;border-bottom:0}
 <button id="tb-sem" onclick="setTab('sem')">Semana</button>
 <button id="tb-per" onclick="setTab('per')">Personal</button>
 <button id="tb-res" onclick="setTab('res')">Resumen</button>
-<button id="tb-inf" onclick="setTab('inf')">Informe</button>
+<button id="tb-inf" onclick="setTab('inf')">Ajustes</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="askM" class="modal"><div class="sheet"><div id="askB"></div><div class="ma" id="askBtns"></div></div></div>
@@ -392,7 +411,7 @@ table.t tfoot td{font-weight:700;border-bottom:0}
 <div id="printArea" aria-hidden="true"></div>
 <script>'use strict';
 /* ====== Jornada · Control de horas de la cuadrilla (datos locales, sin servidor) ====== */
-const APP_VER='1.0.0';
+const APP_VER='1.1.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -669,8 +688,8 @@ const fRango=(a,b)=>a===b?dmy(a):dmy(a)+' al '+dmy(b);
 function fWeek(m){const e=addD(m,6),A=parse(m),B=parse(e);return A.getMonth()===B.getMonth()?A.getDate()+' – '+B.getDate()+' '+MES[B.getMonth()].slice(0,3)+' '+B.getFullYear():A.getDate()+' '+MES[A.getMonth()].slice(0,3)+' – '+B.getDate()+' '+MES[B.getMonth()].slice(0,3)+' '+B.getFullYear()}
 function alertas(a,b){const L=[];perRango(a,b).forEach(p=>{const n=esc(corto(p));
   for(let m=monOf(a);m<=b;m=addD(m,7)){const w=wk(p.id,m);
-    if(w.s>12)L.push(['r','<b>'+n+'</b>: '+fh(w.s)+' h suplementarias la semana del '+dm(m)+' (máximo legal 12 por semana).']);
-    if(SET.modo==='dia'&&w.smax>4)L.push(['r','<b>'+n+'</b>: más de 4 h suplementarias en un día, semana del '+dm(m)+' (máximo legal 4 por día).']);
+    if(w.s>12)L.push(['r','<b>'+n+'</b>: '+fh(w.s)+' h extra 50 % la semana del '+dm(m)+' (máximo legal 12 por semana).']);
+    if(SET.modo==='dia'&&w.smax>4)L.push(['r','<b>'+n+'</b>: más de 4 h extra en un día, semana del '+dm(m)+' (máximo legal 4 por día).']);
     if(w.dias>=7)L.push(['a','<b>'+n+'</b>: trabajó los 7 días de la semana del '+dm(m)+', sin día de descanso.'])}
   for(let f=a;f<=b&&f<today();f=addD(f,1)){const r=regOf(p.id,f);if(r&&r.est==='trabajo'&&r.hi&&!r.hs)L.push(['a','<b>'+n+'</b>: falta la hora de salida del '+fshort(f)+'.'])}});return L}
 
@@ -685,31 +704,29 @@ function renderHeader(){$('appTitle').textContent=SET.proyecto||'Control de jorn
   $('ubDay').innerHTML=cap(fshort(f))+' · <b>'+pres+'</b> de '+P.length+' presentes · <b>'+fh(h)+'</b> h';
   const dias=SET.ultResp?Math.floor((Date.now()-SET.ultResp)/864e5):null,st=$('ubSt');
   st.dataset.s=dias==null||dias>=7?'w':'ok';st.textContent=dias==null?'Sin respaldo':dias===0?'Respaldo hoy':'Respaldo hace '+dias+' d';
-  const bn=$('spaceBanner');if(D.reg.length&&(dias==null||dias>=7)){bn.hidden=false;bn.innerHTML='<span class="bt"><small>Tus datos están solo en este teléfono</small><b>'+(dias==null?'Aún no has hecho un respaldo':'Último respaldo hace '+dias+' días')+'</b></span><button onclick="respaldo()">Respaldar</button>'}else bn.hidden=true}
+  const bn=$('spaceBanner');if(tab==='hoy'&&D.reg.length&&(dias==null||dias>=7)){bn.hidden=false;bn.innerHTML='<span class="bt"><small>Tus datos están solo en este teléfono</small><b>'+(dias==null?'Aún no has hecho un respaldo':'Último respaldo hace '+dias+' días')+'</b></span><button onclick="respaldo()">Respaldar</button>'}else bn.hidden=true}
 
 /* ====== HOY ====== */
 let DAY=today();
 function moveDay(n){DAY=addD(DAY,n);render()}
-function renderHoy(){const f=DAY,P=perDia(f),fer=ferName(f),desc=isDesc(f);let pres=0,ht=0,ex=0,pend=0;
-  P.forEach(p=>{const r=regOf(p.id,f),c=cls(p.id,f);if(r&&r.est==='trabajo'&&r.hi){pres++;if(!r.hs)pend++}ht+=c.h;ex+=c.s+c.e});
+function renderHoy(){const f=DAY,P=perDia(f),fer=ferName(f),desc=isDesc(f);let pres=0,ht=0,ex=0,pend=0,sinIn=0;
+  P.forEach(p=>{const r=regOf(p.id,f),c=cls(p.id,f);if(r&&r.est==='trabajo'&&r.hi){pres++;if(!r.hs)pend++}else if(!r)sinIn++;ht+=c.h;ex+=c.s+c.e});
   let h='<div class="datebar"><button onclick="moveDay(-1)" aria-label="Día anterior">'+ic('l',1)+'</button><input type="date" value="'+f+'" onchange="DAY=this.value||today();render()" aria-label="Fecha"><button onclick="moveDay(1)" aria-label="Día siguiente">'+ic('r',1)+'</button>'+(f!==today()?'<button onclick="DAY=today();render()">Hoy</button>':'')+'</div>';
-  h+='<div class="daysum"><div class="dt">'+fdate(f)+'</div><div class="dn"><b>'+pres+'</b>presentes de '+P.length+'</div><div class="dn"><b>'+fh(ht)+'</b>horas</div><div class="dn"><b>'+fh(ex)+'</b>horas extra</div></div>';
-  if(fer)h+='<div class="al">'+ic('cal')+'<span><b>Feriado: '+esc(fer)+'.</b> Las horas de hoy se pagan con '+SET.rExt+' % de recargo.</span></div>';
-  else if(desc&&SET.modo==='dia')h+='<div class="al b">'+ic('info')+'<span><b>Día de descanso.</b> Las horas de hoy cuentan como extraordinarias ('+SET.rExt+' %). Cámbialo en Informe → Ajustes si tu jornada incluye este día.</span></div>';
-  if(pend&&f<today())h+='<div class="al">'+ic('alert')+'<span>'+pend+(pend>1?' personas no tienen':' persona no tiene')+' hora de salida.</span><button onclick="bulkOut()">Marcar</button></div>';
-  if(!P.length)return $('t-hoy').innerHTML=h+EMP('Aún no hay personal','Agrega a tu cuadrilla en la pestaña Personal o importa tu Excel desde Informe.')+'<div class="ma l"><button class="btn primary" onclick="setTab(\'per\')">'+ic('users')+'Ir a Personal</button></div>';
-  h+='<div class="qa"><button onclick="bulkIn()">'+ic('inn',1)+'Ingreso<br>ahora</button><button onclick="bulkOut()">'+ic('out',1)+'Salida<br>ahora</button><button onclick="bulkTipo()">'+ic('clock',1)+'Horario<br>tipo</button><button onclick="bulkCopy()">'+ic('copy',1)+'Copiar día<br>anterior</button></div>';
-  h+='<div class="sech">Cuadrilla <small>Toca una tarjeta para editar</small></div>';
-  P.forEach(p=>{const r=regOf(p.id,f),c=cls(p.id,f),e=r?EST[r.est]:null;let act='';
-    if(!r||(r.est==='trabajo'&&!r.hi))act='<button class="btn sm primary" onclick="event.stopPropagation();marca(\''+p.id+'\',\'hi\')">'+ic('inn')+'Ingreso ahora</button>';
-    else if(r.est==='trabajo'&&r.hi&&!r.hs)act='<button class="btn sm leaf" onclick="event.stopPropagation();marca(\''+p.id+'\',\'hs\')">'+ic('out')+'Salida ahora</button>';
-    h+='<div class="lote" role="button" tabindex="0" onclick="editReg(\''+p.id+'\',\''+f+'\')"><div class="lt"><div class="ltx"><span class="lcode pn">'+esc(p.nombre)+'</span><span class="lnm">'+esc(p.cargo||'')+'</span></div><div class="big">'+fh(c.h)+'<small>horas</small></div></div>'+
-      '<div class="lmeta">'+(e?'<span class="'+(r.est==='trabajo'?'ok':r.est==='falta'?'no':'')+'">'+e[0]+'</span>':'<span>Sin registro</span>')+
-      (r&&r.est==='trabajo'&&(r.hi||r.hs)?'<span>'+ic('clock')+(r.hi||'--:--')+' → '+(r.hs||'--:--')+'</span>':'')+(r&&r.est==='trabajo'&&+r.alm?'<span>Almuerzo '+r.alm+' min</span>':'')+
-      (c.s?'<span class="no">+'+fh(c.s)+' suplem.</span>':'')+(c.e?'<span class="no">'+fh(c.e)+' extraord.</span>':'')+(r&&r.nota?'<span>'+ic('note')+esc(r.nota.slice(0,40))+'</span>':'')+'</div>'+
-      (act?'<div class="lacts">'+act+'</div>':'')+'</div>'});
+  h+='<div class="daysum"><div class="dt">'+fdate(f)+(fer?' <span class="chip a">Feriado · extra 100 %</span>':desc&&SET.modo==='dia'?' <span class="chip">Descanso · extra 100 %</span>':'')+'</div><div class="dn"><b>'+pres+'/'+P.length+'</b>presentes</div><div class="dn"><b>'+fh(ht)+'</b>horas</div><div class="dn"><b>'+fh(ex)+'</b>extra</div></div>';
+  if(!P.length)return $('t-hoy').innerHTML=h+EMP('Aún no hay personal','Agrega a tu cuadrilla en la pestaña Personal.')+'<div class="ma l"><button class="btn primary" onclick="setTab(\'per\')">'+ic('users')+'Ir a Personal</button></div>';
+  /* un solo botón grande según el momento del día */
+  const main=sinIn||!pres?'<button class="btn primary big1" onclick="bulkIn()">'+ic('inn')+'Marcar ingreso de la cuadrilla</button>':pend?'<button class="btn leaf big1" onclick="bulkOut()">'+ic('out')+'Marcar salida ('+pend+' pendiente'+(pend>1?'s':'')+')</button>':'<div class="al g" style="margin:0 0 10px">'+ic('check')+'<span>Día completo: todos tienen ingreso y salida.</span></div>';
+  h+=main+'<div class="minis"><button onclick="bulkTipo()">'+ic('clock')+'Mismo horario a todos</button><button onclick="bulkCopy()">'+ic('copy')+'Copiar día anterior</button></div>';
+  h+='<div class="sech">Cuadrilla <small>Toca a una persona para corregir</small></div>';
+  P.forEach(p=>{const r=regOf(p.id,f),c=cls(p.id,f);let sub,act='';
+    if(!r)sub='<span class="mut">Sin registro</span>';
+    else if(r.est!=='trabajo')sub='<span class="chip'+(EST[r.est][1]?' '+EST[r.est][1]:'')+'">'+EST[r.est][0]+'</span>';
+    else sub=(r.hi||'--:--')+' → '+(r.hs||'--:--')+(+r.alm?' · −'+r.alm+' min':'')+(c.s?' · <b class="xt">+'+fh(c.s)+' extra</b>':'')+(c.e?' · <b class="xt">'+fh(c.e)+' extra 100 %</b>':'');
+    if(!r||(r.est==='trabajo'&&!r.hi))act='<button class="btn sm primary" onclick="event.stopPropagation();marca(\''+p.id+'\',\'hi\')" aria-label="Marcar ingreso">'+ic('inn')+'Entró</button>';
+    else if(r.est==='trabajo'&&!r.hs)act='<button class="btn sm leaf" onclick="event.stopPropagation();marca(\''+p.id+'\',\'hs\')" aria-label="Marcar salida">'+ic('out')+'Salió</button>';
+    h+='<div class="pr" role="button" tabindex="0" onclick="editReg(\''+p.id+'\',\''+f+'\')"><div class="pr-a"><b>'+esc(corto(p))+'</b><small>'+sub+(r&&r.nota?' · '+ic('note')+esc(r.nota.slice(0,30)):'')+'</small></div>'+(c.h||act?'':'')+'<div class="pr-h">'+(c.h?fh(c.h)+'<small>h</small>':'')+'</div>'+act+'</div>'});
   const dn=BYID.get('d_'+f);
-  h+='<div class="card" style="margin-top:14px"><h2>'+ic('note')+'Bitácora del día <span class="saved" id="bSav">Guardado</span></h2><div class="field"><label for="bAct">Actividades, sector o novedades</label><textarea id="bAct" placeholder="Ej. Hoyado y siembra en Zona 3, riego con tanque de 1.000 L" oninput="bitSave()">'+esc(dn?dn.act:'')+'</textarea></div></div>';
+  h+='<details class="card" style="margin-top:14px"'+(dn&&dn.act?' open':'')+'><summary class="hs">'+ic('note')+'Bitácora del día <span class="saved" id="bSav">Guardado</span></summary><div class="field"><textarea id="bAct" aria-label="Actividades del día" placeholder="Actividades, sector o novedades. Ej. siembra en Zona 3, riego con tanque" oninput="bitSave()">'+esc(dn?dn.act:'')+'</textarea></div></details>';
   $('t-hoy').innerHTML=h}
 const bitSave=debounce(async()=>{const v=val('bAct'),f=DAY,id='d_'+f;const r=BYID.get(id)||{id,t:'dia',f};r.act=v;if(!v&&!BYID.get(id))return;await save(r).catch(failSave);const s=$('bSav');if(s){s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1200)}},500);
 async function marca(pid,k){const f=DAY,old=regOf(pid,f),r=old?{...old}:{id:'r_'+pid+'_'+f,t:'reg',pid,f,est:'trabajo',hi:'',hs:'',alm:+SET.alm||0,nota:''};
@@ -723,12 +740,12 @@ function editReg(pid,f){const r=regOf(pid,f);ER={pid,f,d:r?{...r}:{id:'r_'+pid+'
 function regRead(){if(!ER||!$('rNota'))return;const d=ER.d;if($('rHi')){d.hi=$('rHi').value;d.hs=$('rHs').value;d.alm=Math.max(0,int($('rAlm').value))}d.nota=val('rNota')}
 function regPrev(){regRead();const d=ER.d,f=ER.f,h=hrsOf(d);if(d.est!=='trabajo')return EST[d.est][0]+': no suma horas.';
   if(!d.hi&&!d.hs)return 'Ingresa la hora de ingreso y de salida.';if(d.hi&&!d.hs)return 'Ingreso '+d.hi+'. Falta la hora de salida.';if(!d.hi)return 'Falta la hora de ingreso.';
-  let t='<b>'+fh(h)+' h</b> ('+hmm(h)+')';if(SET.modo==='dia'){if(ferName(f)||isDesc(f))t+=' · todas extraordinarias ('+SET.rExt+' %)';else if(h>SET.hDia)t+=' · '+fh(SET.hDia)+' ordinarias + <b>'+fh(h-SET.hDia)+' suplementarias</b> ('+SET.rSup+' %)'+(h-SET.hDia>4?' · <b>supera el máximo de 4 h por día</b>':'')}
+  let t='<b>'+fh(h)+' h</b> ('+hmm(h)+')';if(SET.modo==='dia'){if(ferName(f)||isDesc(f))t+=' · todo es extra '+SET.rExt+' %';else if(h>SET.hDia)t+=' · '+fh(SET.hDia)+' normales + <b>'+fh(h-SET.hDia)+' extra '+SET.rSup+' %</b>'+(h-SET.hDia>4?' · <b>pasa el máximo de 4 h extra al día</b>':'')}
   if((toMin(d.hs)??0)<(toMin(d.hi)??0))t+=' · cruza la medianoche';return t}
 function updPrev(){const e=$('rPrev');if(!e)return;e.innerHTML=regPrev();const h=hrsOf(ER.d);e.className='prev'+(ER.d.est==='trabajo'&&ER.d.hi&&!ER.d.hs?' warn':h>SET.hDia+4?' bad':'')}
 function regH(){const p=BYID.get(ER.pid),d=ER.d,f=ER.f,fer=ferName(f);
   let h=head(esc(corto(p)),'<span class="chip'+(fer?' a':isDesc(f)?'':' g')+'">'+(fer?esc(fer):isDesc(f)?'Descanso':DS[wdN(f)])+'</span>',ER.nuevo?'':'<button class="mdanger" onclick="delReg()">'+ic('trash')+'Borrar registro del día</button>')+'<p class="sub">'+fdate(f)+' · '+esc(p.cargo||'')+'</p>';
-  h+='<div class="lbl" style="margin-bottom:6px">Estado</div>'+chipsH('est',Object.keys(EST).map(k=>[k,EST[k][0]]),d.est,'setEst');
+  const EK=['trabajo','descanso','falta','permiso'];if(!EK.includes(d.est))EK.push(d.est);h+=chipsH('est',EK.map(k=>[k,EST[k][0]]),d.est,'setEst');
   if(d.est==='trabajo'){h+='<div class="fg" style="margin-top:12px"><div class="field full"><label for="rHi">Ingreso</label><div class="stepper"><input id="rHi" type="time" value="'+esc(d.hi||'')+'" oninput="updPrev()"><button type="button" class="w" onclick="$(\'rHi\').value=nowHM();updPrev()">Ahora</button></div></div>'+
     '<div class="field full"><label for="rHs">Salida</label><div class="stepper"><input id="rHs" type="time" value="'+esc(d.hs||'')+'" oninput="updPrev()"><button type="button" class="w" onclick="$(\'rHs\').value=nowHM();updPrev()">Ahora</button></div></div>'+
     '<div class="field full"><label for="rAlm">Almuerzo o pausa que se descuenta (minutos)</label><div class="stepper"><button type="button" onclick="almAdd(-15)">−</button><input id="rAlm" inputmode="numeric" value="'+(+d.alm||0)+'" oninput="updPrev()"><button type="button" onclick="almAdd(15)">+</button></div></div></div>'+
@@ -790,7 +807,7 @@ function renderSem(){const m=WK,days=[...Array(7)].map((_,i)=>addD(m,i)),P=perRa
 /* ====== PERSONAL ====== */
 function renderPer(){const A=perAll(),act=A.filter(p=>p.activo!==false),ina=A.filter(p=>p.activo===false),t=today(),a=t.slice(0,8)+'01';
   let h='<div class="ma l" style="margin:0 0 12px"><button class="btn primary" onclick="editPer()">'+ic('plus')+'Agregar persona</button></div>';
-  if(!A.length)h+=EMP('Aún no hay personal','Agrega a cada integrante de la cuadrilla, o importa tu Excel desde la pestaña Informe.');
+  if(!A.length)h+=EMP('Aún no hay personal','Agrega a cada integrante de la cuadrilla, o importa tu Excel desde Ajustes → Opciones avanzadas.');
   const card=p=>{const s=stat(p.id,a,t);return '<div class="lote"><div class="lt"><div class="ltx"><span class="lcode pn">'+esc(p.nombre)+'</span><span class="lnm">'+esc(p.cargo||'Sin cargo')+(p.cedula?' · C.I. '+esc(p.cedula):'')+'</span></div><div class="big">'+fh(s.h)+'<small>h este mes</small></div></div>'+
     '<div class="lmeta"><span>'+s.dias+' días</span>'+(s.s+s.e?'<span class="no">'+fh(s.s+s.e)+' h extra</span>':'')+(+p.tarifa>0?'<span>$'+nf(p.tarifa,2)+' / h</span>':'')+(p.tel?'<span>'+esc(p.tel)+'</span>':'')+(p.fIng?'<span>Desde '+dmy(p.fIng)+'</span>':'')+(p.activo===false?'<span class="no">Inactivo</span>':'')+'</div>'+
     '<div class="lacts"><button class="btn sm" onclick="histPer(\''+p.id+'\')">'+ic('cal')+'Historial</button><button class="btn sm" onclick="editPer(\''+p.id+'\')">'+ic('edit')+'Editar</button></div></div>'};
@@ -819,7 +836,7 @@ function histH(){const p=BYID.get(HP),fs=D.reg.filter(r=>r.pid===p.id).map(r=>r.
   if(!fs.length)return h+EMP('Sin registros','Aún no tiene días registrados.');
   const a=fs[0],b=fs[fs.length-1],s=stat(p.id,a,b);
   h+='<div class="kpi"><div><b>'+fh(s.h)+'</b>horas</div><div><b>'+s.dias+'</b>días</div><div><b>'+fh(s.s+s.e)+'</b>extra</div></div>';
-  h+='<table class="t"><thead><tr><th>Semana</th><th class="r">Días</th><th class="r">Horas</th><th class="r">Supl.</th><th class="r">Extr.</th></tr></thead><tbody>';
+  h+='<table class="t"><thead><tr><th>Semana</th><th class="r">Días</th><th class="r">Horas</th><th class="r">Extra 50</th><th class="r">Extra 100</th></tr></thead><tbody>';
   for(let m=monOf(b);m>=monOf(a);m=addD(m,-7)){const w=wk(p.id,m);h+='<tr><td>'+fWeek(m)+'</td><td class="r">'+w.dias+'</td><td class="r"><b>'+fh(w.h)+'</b></td><td class="r">'+fh(w.s)+'</td><td class="r">'+fh(w.e)+'</td></tr>'}
   h+='</tbody><tfoot><tr class="tot"><td>Total</td><td class="r">'+s.dias+'</td><td class="r">'+fh(s.h)+'</td><td class="r">'+fh(s.s)+'</td><td class="r">'+fh(s.e)+'</td></tr></tfoot></table>';
   if(s.falta||s.permiso||s.vac)h+='<p class="mut" style="margin-top:10px">Faltas: '+s.falta+' · Permisos: '+s.permiso+' · Vacaciones: '+s.vac+'</p>';return h}
@@ -834,38 +851,37 @@ function rpH(){const [a,b]=rango();let h='<div class="seg">'+[['sem','Semana'],[
   if(RP.k==='mes')h+='<div class="datebar"><input type="month" value="'+RP.mes+'" onchange="RP.mes=this.value||today().slice(0,7);render()" aria-label="Mes"></div>';
   if(RP.k==='rng')h+='<div class="datebar"><input type="date" value="'+(RP.a||a)+'" onchange="RP.a=this.value;render()" aria-label="Desde"><input type="date" value="'+(RP.b||b)+'" onchange="RP.b=this.value;render()" aria-label="Hasta"></div>';
   return h+'<p class="mut" style="margin:-4px 0 12px">Período: <b>'+fRango(a,b)+'</b></p>'}
-function renderRes(){const [a,b]=rango(),P=perRango(a,b);let h=rpH();const S=P.map(p=>[p,stat(p.id,a,b)]);
+function renderRes(){const [a,b]=rango(),P=perRango(a,b);let h=rpH()+'<div class="minis" style="margin-bottom:14px"><button onclick="exportXlsx()">'+ic('file')+'Excel</button><button onclick="imprimir()">'+ic('print')+'PDF</button><button onclick="compartirTxt()">'+ic('share')+'WhatsApp</button></div>';const S=P.map(p=>[p,stat(p.id,a,b)]);
   const T={h:sum(S,x=>x[1].h),d:sum(S,x=>x[1].dias),x:sum(S,x=>x[1].s+x[1].e),f:sum(S,x=>x[1].falta),v:S.some(x=>x[1].val!=null)?sum(S,x=>x[1].val||0):null};
   h+='<div class="stats" id="resStats"><div class="stat main"><div class="l">Horas trabajadas</div><div class="v">'+fh(T.h)+'</div><div class="s">'+P.length+' personas</div></div><div class="stat"><div class="l">Jornadas</div><div class="v">'+T.d+'</div><div class="s">días-persona trabajados</div></div>'+
-    '<div class="stat"><div class="l">Horas extra</div><div class="v">'+fh(T.x)+'</div><div class="s">suplementarias + extraordinarias</div></div>'+(T.v!=null?'<div class="stat"><div class="l">Pago estimado</div><div class="v">$'+nf(T.v,2)+'</div><div class="s">con recargos de ley</div></div>':'<div class="stat"><div class="l">Faltas</div><div class="v">'+T.f+'</div><div class="s">en el período</div></div>')+'</div>';
-  h+='<div class="card"><h2>'+ic('users')+'Por persona</h2><div class="tw"><table class="t" style="min-width:520px"><thead><tr><th>Persona</th><th class="r">Días</th><th class="r">Horas</th><th class="r">Ord.</th><th class="r">Supl.</th><th class="r">Extr.</th><th class="r">Prom.</th>'+(T.v!=null?'<th class="r">USD</th>':'')+'</tr></thead><tbody>'+
+    '<div class="stat"><div class="l">Horas extra</div><div class="v">'+fh(T.x)+'</div><div class="s">al 50 % y al 100 %</div></div>'+(T.v!=null?'<div class="stat"><div class="l">Pago estimado</div><div class="v">$'+nf(T.v,2)+'</div><div class="s">con recargos de ley</div></div>':'<div class="stat"><div class="l">Faltas</div><div class="v">'+T.f+'</div><div class="s">en el período</div></div>')+'</div>';
+  h+='<div class="card"><h2>'+ic('users')+'Por persona</h2><div class="tw"><table class="t" style="min-width:520px"><thead><tr><th>Persona</th><th class="r">Días</th><th class="r">Horas</th><th class="r">Normales</th><th class="r">Extra 50 %</th><th class="r">Extra 100 %</th><th class="r">Prom./día</th>'+(T.v!=null?'<th class="r">USD</th>':'')+'</tr></thead><tbody>'+
     S.map(([p,s])=>'<tr onclick="histPer(\''+p.id+'\')" style="cursor:pointer"><td class="pn2">'+esc(corto(p))+(s.falta?' <span class="chip r">'+s.falta+' F</span>':'')+'</td><td class="r">'+s.dias+'</td><td class="r"><b>'+fh(s.h)+'</b></td><td class="r">'+fh(s.o)+'</td><td class="r">'+fh(s.s)+'</td><td class="r">'+fh(s.e)+'</td><td class="r">'+(s.dias?fh(s.h/s.dias):'—')+'</td>'+(T.v!=null?'<td class="r">'+(s.val!=null?nf(s.val,2):'—')+'</td>':'')+'</tr>').join('')+
     '</tbody><tfoot><tr class="tot"><td>Total</td><td class="r">'+T.d+'</td><td class="r">'+fh(T.h)+'</td><td class="r">'+fh(sum(S,x=>x[1].o))+'</td><td class="r">'+fh(sum(S,x=>x[1].s))+'</td><td class="r">'+fh(sum(S,x=>x[1].e))+'</td><td class="r">'+(T.d?fh(T.h/T.d):'—')+'</td>'+(T.v!=null?'<td class="r">'+nf(T.v,2)+'</td>':'')+'</tr></tfoot></table></div>'+
-    '<p class="mut" style="margin-top:8px">'+(SET.modo==='dia'?'Ordinarias: hasta '+SET.hDia+' h por día laborable. Suplementarias ('+SET.rSup+' %): exceso de '+SET.hDia+' h. Extraordinarias ('+SET.rExt+' %): días de descanso ('+SET.desc.map(d=>DS[d]).join(', ')+') y feriados.':'Jornada flexible: ordinarias hasta '+SET.hSem+' h por semana; el exceso es suplementario ('+SET.rSup+' %); feriados extraordinarios ('+SET.rExt+' %).')+'</p></div>';
+    '<p class="mut" style="margin-top:8px">'+(SET.modo==='dia'?'Extra '+SET.rSup+' %: lo que pasa de '+SET.hDia+' h en un día normal. Extra '+SET.rExt+' %: horas en '+(SET.desc.length?SET.desc.map(d=>DS[d]).join(' y ')+' y ':'')+'feriados.':'Extra '+SET.rSup+' %: lo que pasa de '+SET.hSem+' h en la semana. Extra '+SET.rExt+' %: feriados.')+' Toca a una persona para ver su historial.</p></div>';
   const W=[];for(let m=monOf(a);m<=b;m=addD(m,7))W.push([m,sum(P,p=>wk(p.id,m).h)]);
   if(W.length>1){const mx=Math.max(1,...W.map(x=>x[1]));h+='<div class="card"><h2>'+ic('chart')+'Horas por semana (toda la cuadrilla)</h2><div class="bars">'+W.slice(-12).map(([m,v])=>'<div class="bc"><span class="bv">'+nf(v,0)+'</span><i style="height:'+Math.max(2,v/mx*100)+'%"></i><span class="bl">'+dm(m)+'</span></div>').join('')+'</div></div>'}
-  const A=alertas(a,b);h+='<div class="card"><h2>'+ic('shield')+'Control de límites</h2>'+(A.length?A.slice(0,40).map(x=>'<div class="al'+(x[0]==='r'?' r':'')+'">'+ic('alert')+'<span>'+x[1]+'</span></div>').join('')+(A.length>40?'<p class="mut">y '+(A.length-40)+' avisos más…</p>':''):'<div class="al g">'+ic('check')+'<span>Sin novedades: nadie supera 4 h suplementarias por día ni 12 por semana, y no faltan horas de salida.</span></div>')+'</div>';
+  const A=alertas(a,b);h+='<div class="card"><h2>'+ic('shield')+'Control de límites</h2>'+(A.length?A.slice(0,40).map(x=>'<div class="al'+(x[0]==='r'?' r':'')+'">'+ic('alert')+'<span>'+x[1]+'</span></div>').join('')+(A.length>40?'<p class="mut">y '+(A.length-40)+' avisos más…</p>':''):'<div class="al g">'+ic('check')+'<span>Todo en orden: nadie pasa de 4 h extra al día ni de 12 a la semana, y no faltan horas de salida.</span></div>')+'</div>';
   $('t-res').innerHTML=h}
 
 /* ====== INFORME: exportar, datos y ajustes ====== */
-function renderInf(){const [a,b]=rango();let h='<div class="card"><h2>'+ic('dl')+'Exportar</h2>'+rpH()+
-  '<div class="ma l"><button class="btn primary" onclick="exportXlsx()">'+ic('file')+'Excel del período</button><button class="btn" onclick="imprimir()">'+ic('print')+'Imprimir o PDF</button><button class="btn" onclick="compartirTxt()">'+ic('share')+'Enviar resumen</button></div>'+
-  '<p class="mut" style="margin-top:10px">El Excel trae: Resumen por persona, Registro diario (como tu plantilla), Detalle día por día y la Bitácora.</p></div>';
-  h+='<div class="card"><h2>'+ic('shield')+'Datos y respaldo</h2><div class="kv"><span>Personas</span><b>'+D.per.length+'</b></div><div class="kv"><span>Días registrados</span><b>'+nf(D.reg.length)+'</b></div><div class="kv"><span>Último respaldo</span><b>'+(SET.ultResp?new Date(SET.ultResp).toLocaleString('es-EC',{hour12:false,dateStyle:'medium',timeStyle:'short'}):'Nunca')+'</b></div>'+
-  '<div class="ma l"><button class="btn primary" onclick="respaldo()">'+ic('dl')+'Respaldo</button><button class="btn" onclick="restaurar()">'+ic('up')+'Restaurar</button><button class="btn" onclick="importarExcel()">'+ic('file')+'Importar Excel</button><button class="btn red" onclick="borrarTodo()">'+ic('trash')+'Borrar todo</button></div>'+
-  '<p class="mut" style="margin-top:10px">Los datos viven solo en este teléfono. Haz un respaldo cada viernes y guárdalo en Drive o en la PC.</p></div>';
-  h+='<div class="card"><h2>'+ic('cog')+'Ajustes</h2><div class="fg">'+fld('sPro','Proyecto o cuadrilla',SET.proyecto,{ch:'setS(\'proyecto\',this.value)'})+fld('sEmp','Empresa',SET.empresa,{ch:'setS(\'empresa\',this.value)'})+fld('sRes','Responsable (firma del reporte)',SET.resp,{full:1,ch:'setS(\'resp\',this.value)',ph:'Ej. Ing. Jesús Vélez – Director Técnico'})+
-    fld('sHi','Horario tipo: ingreso',SET.hiDef,{type:'time',ch:'setS(\'hiDef\',this.value)'})+fld('sHs','Horario tipo: salida',SET.hsDef,{type:'time',ch:'setS(\'hsDef\',this.value)'})+fld('sAlm','Almuerzo por defecto (min)',SET.alm,{mode:'numeric',ch:'setS(\'alm\',int(this.value))'})+'</div>';
-  h+='<div class="lbl" style="margin:16px 0 6px">Cálculo de horas extra</div>'+chipsH('modo',[['dia','Diario (Art. 55)'],['sem','Semanal 40 h (jornada flexible)']],SET.modo,'setModo');
-  h+='<div class="fg" style="margin-top:10px">'+fld('sHD','Jornada diaria (h)',SET.hDia,{mode:'decimal',ch:'setS(\'hDia\',num(this.value)||8)'})+fld('sHW','Jornada semanal (h)',SET.hSem,{mode:'decimal',ch:'setS(\'hSem\',num(this.value)||40)'})+fld('sRS','Recargo suplementarias (%)',SET.rSup,{mode:'numeric',ch:'setS(\'rSup\',int(this.value))'})+fld('sRE','Recargo extraordinarias (%)',SET.rExt,{mode:'numeric',ch:'setS(\'rExt\',int(this.value))'})+'</div>';
-  h+='<div class="lbl" style="margin:16px 0 6px">Días de descanso (sus horas son extraordinarias)</div>'+chipsH('desc',[1,2,3,4,5,6,0].map(d=>[d,DS[d]]),null,'descTog',false);
-  h+='<div class="lbl" style="margin:16px 0 6px">Feriados</div>'+(SET.fer.length?SET.fer.slice().sort((x,y)=>x[0]<y[0]?-1:1).map(x=>'<div class="item"><div><b>'+fshort(x[0])+'/'+x[0].slice(0,4)+'</b> · '+esc(x[1])+'</div><div class="acts"><button class="btn sm red" onclick="ferDel(\''+x[0]+'\')" aria-label="Quitar">'+ic('x',1)+'</button></div></div>').join(''):'<p class="mut">Sin feriados.</p>')+
+function renderInf(){let h='<div class="card"><h2>'+ic('shield')+'Respaldo</h2><div class="kv"><span>Personas</span><b>'+D.per.length+'</b></div><div class="kv"><span>Días registrados</span><b>'+nf(D.reg.length)+'</b></div><div class="kv"><span>Último respaldo</span><b>'+(SET.ultResp?new Date(SET.ultResp).toLocaleString('es-EC',{hour12:false,dateStyle:'medium',timeStyle:'short'}):'Nunca')+'</b></div>'+
+  '<div class="ma l"><button class="btn primary" onclick="respaldo()">'+ic('dl')+'Hacer respaldo</button><button class="btn" onclick="restaurar()">'+ic('up')+'Restaurar</button></div>'+
+  '<p class="mut" style="margin-top:10px">Los datos están solo en este teléfono. Haz un respaldo cada viernes y guárdalo en Drive o en la PC.</p></div>';
+  h+='<div class="card"><h2>'+ic('cog')+'Datos del reporte</h2><div class="fg">'+fld('sPro','Proyecto o cuadrilla',SET.proyecto,{ch:'setS(\'proyecto\',this.value)'})+fld('sEmp','Empresa',SET.empresa,{ch:'setS(\'empresa\',this.value)'})+fld('sRes','Quién firma el reporte',SET.resp,{full:1,ch:'setS(\'resp\',this.value)',ph:'Ej. Ing. Jesús Vélez – Director Técnico'})+
+    fld('sHi','Horario normal: entrada',SET.hiDef,{type:'time',ch:'setS(\'hiDef\',this.value)'})+fld('sHs','Horario normal: salida',SET.hsDef,{type:'time',ch:'setS(\'hsDef\',this.value)'})+'</div></div>';
+  h+='<div class="card"><h2>'+ic('cal')+'Días que se pagan al 100 %</h2><p class="mut" style="margin:-4px 0 10px">Marca los días de descanso de la cuadrilla. Si trabajan normalmente el sábado, desmárcalo.</p>'+chipsH('desc',[1,2,3,4,5,6,0].map(d=>[d,DS[d]]),null,'descTog',false)+
+    '<div class="lbl" style="margin:16px 0 6px">Feriados</div>'+(SET.fer.length?SET.fer.slice().sort((x,y)=>x[0]<y[0]?-1:1).map(x=>'<div class="item"><div><b>'+fshort(x[0])+'/'+x[0].slice(0,4)+'</b> · '+esc(x[1])+'</div><div class="acts"><button class="btn sm red" onclick="ferDel(\''+x[0]+'\')" aria-label="Quitar">'+ic('x',1)+'</button></div></div>').join(''):'<p class="mut">Sin feriados.</p>')+
     '<div class="ma l"><button class="btn sm" onclick="ferAdd()">'+ic('plus')+'Agregar feriado</button></div></div>';
-  h+='<div class="card"><h2>'+ic('info')+'Base legal</h2><p class="mut" style="font-size:14px;line-height:1.45">Código del Trabajo: jornada máxima de 8 h diarias y 40 semanales (Art. 47). Horas suplementarias: máximo 4 por día y 12 por semana, con 50 % de recargo hasta las 24:00 y 100 % de 24:00 a 06:00 (Art. 55). Trabajo en sábados, domingos y feriados: 100 % de recargo. Valor hora = salario mensual ÷ 240. Los porcentajes y días de descanso se pueden ajustar arriba si tu contrato tiene una jornada especial aprobada.</p></div>';
+  h+='<details class="card"><summary class="hs">Opciones avanzadas</summary>'+
+    '<div class="lbl" style="margin:4px 0 6px">Cómo se cuentan las horas extra</div>'+chipsH('modo',[['dia','Más de 8 h al día'],['sem','Más de 40 h a la semana']],SET.modo,'setModo')+
+    '<div class="fg" style="margin-top:10px">'+fld('sHD','Horas normales por día',SET.hDia,{mode:'decimal',ch:'setS(\'hDia\',num(this.value)||8)'})+fld('sHW','Horas normales por semana',SET.hSem,{mode:'decimal',ch:'setS(\'hSem\',num(this.value)||40)'})+fld('sRS','Recargo extra (%)',SET.rSup,{mode:'numeric',ch:'setS(\'rSup\',int(this.value))'})+fld('sRE','Recargo descanso y feriado (%)',SET.rExt,{mode:'numeric',ch:'setS(\'rExt\',int(this.value))'})+fld('sAlm','Almuerzo que se descuenta (min)',SET.alm,{mode:'numeric',ch:'setS(\'alm\',int(this.value))'})+'</div>'+
+    '<p class="mut" style="font-size:13px;line-height:1.45;margin-top:12px">Código del Trabajo: máximo 8 h diarias y 40 semanales (Art. 47). Horas extra (suplementarias): máximo 4 al día y 12 a la semana, 50 % de recargo hasta las 24:00 y 100 % de 24:00 a 06:00 (Art. 55). Sábados, domingos y feriados: 100 %. Valor hora = salario ÷ 240. "Más de 40 h a la semana" sirve solo si tienen jornada flexible acordada.</p>'+
+    '<div class="ma l" style="margin-top:12px"><button class="btn" onclick="importarExcel()">'+ic('file')+'Importar Excel</button><button class="btn red" onclick="borrarTodo()">'+ic('trash')+'Borrar todo</button></div></details>';
   $('t-inf').innerHTML=h;
   document.querySelectorAll('.chips[data-n=desc] .chip-b').forEach(b=>{const d=+b.getAttribute('onclick').match(/^descTog\((-?\d+)/)[1];b.classList.toggle('on',SET.desc.includes(d))})}
 async function setS(k,v){SET[k]=v;await saveSet();CW.clear();renderHeader();if(['hDia','hSem','rSup','rExt'].includes(k))toast('Ajuste guardado')}
-async function setModo(v,btn){chipToggle(btn);SET.modo=v;await saveSet();CW.clear();toast(v==='dia'?'Cálculo diario: más de '+SET.hDia+' h al día':'Cálculo semanal: más de '+SET.hSem+' h a la semana')}
+async function setModo(v,btn){chipToggle(btn);SET.modo=v;await saveSet();CW.clear();toast(v==='dia'?'Extra: lo que pase de '+SET.hDia+' h al día':'Extra: lo que pase de '+SET.hSem+' h a la semana')}
 async function descTog(d,btn){const i=SET.desc.indexOf(d);if(i>=0)SET.desc.splice(i,1);else SET.desc.push(d);btn.classList.toggle('on',i<0);await saveSet();CW.clear()}
 async function ferAdd(){const v=await ask({title:'Agregar feriado',html:'<div class="fg" style="margin-top:12px"><div class="field"><label for="fF">Fecha</label><input id="fF" type="date" value="'+today()+'"></div><div class="field"><label for="fN">Nombre</label><input id="fN" placeholder="Ej. Fundación de Quito"></div></div>',read:()=>({f:$('fF').value,n:$('fN').value.trim()}),validate:v=>v.f?'':'Elige la fecha',ok:'Agregar'});if(!v)return;
   SET.fer=SET.fer.filter(x=>x[0]!==v.f);SET.fer.push([v.f,v.n||'Feriado']);await saveSet();CW.clear();render();toast('Feriado agregado')}
@@ -906,7 +922,7 @@ function compartirTxt(){const [a,b]=rango(),P=perRango(a,b);let t='*'+(SET.proye
 /* ---------- Respaldo, restauración e importación ---------- */
 async function buildBackup(){return JSON.stringify({app:'jornada-cuadrilla',ver:APP_VER,fecha:Date.now(),set:{...SET,tema:undefined},recs:await IDB.all('recs')})}
 async function respaldo(){const blob=new Blob([await buildBackup()],{type:'application/json'}),n='Respaldo_Jornada_'+today()+'.json';const r=await shareOrDownload(blob,n,'Respaldo de jornada');if(r==='abort')return;SET.ultResp=Date.now();await saveSet();render();toast('Respaldo listo: '+n)}
-async function restaurar(){const f=(await pickFile('.json,application/json'))[0];if(!f)return;
+async function restaurar(pr){const f=(await (pr||pickFile(JSON_ACCEPT)))[0];if(!f)return;
   try{const s=JSON.parse(await f.text());if(!s||s.app!=='jornada-cuadrilla'||!Array.isArray(s.recs))throw new Error('El archivo no es un respaldo de esta app');
     const np=s.recs.filter(r=>r.t==='per').length,nr=s.recs.filter(r=>r.t==='reg').length;
     if(!(await confirmA('¿Restaurar el respaldo?','Del '+new Date(s.fecha).toLocaleString('es-EC',{hour12:false})+': <b>'+np+' personas y '+nf(nr)+' días registrados</b>. <b>Reemplaza todos los datos de este teléfono.</b>','Restaurar',true)))return;
@@ -916,6 +932,8 @@ async function borrarTodo(){const v=await ask({title:'Borrar todos los datos',bo
   if(v===null)return;await IDB.clear('recs');SET.iniciado=false;await saveSet();toast('Datos borrados');setTimeout(()=>location.reload(),600)}
 /* lector de .xlsx (hojas "Personal" y "Registro" de la plantilla) */
 const TD=new TextDecoder();
+const XLSX_ACCEPT='.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';
+const JSON_ACCEPT='.json,application/json,text/plain';
 const xdec=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCharCode(parseInt(n,16))).replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,'&');
 async function readXlsx(file){const F=await unzip(file),txt=n=>F[n]?TD.decode(F[n]):'';const ss=[];
   (txt('xl/sharedStrings.xml').match(/<si>[\s\S]*?<\/si>/g)||[]).forEach(si=>{si=si.replace(/<rPh\b[\s\S]*?<\/rPh>/g,'');ss.push(xdec((si.match(/<t\b[^>]*>[\s\S]*?<\/t>/g)||[]).map(t=>t.replace(/<t\b[^>]*>|<\/t>/g,'')).join('')))});
@@ -936,7 +954,8 @@ function parsePlantilla(S){const reg=S['Registro'],per=S['Personal'];if(!reg)thr
     W.forEach(w=>{const hi=reg[colL(2+3*w.k)+r],hs=reg[colL(3+3*w.k)+r];if(hi==null&&hs==null)return;const I=hi!=null?xTime(hi):'',O=hs!=null?xTime(hs):'';
       let est='trabajo';if(I&&O&&I===O)est=ferName(f)?'feriado':isDesc(f)?'descanso':'nolab';regs.push({w:w.k,f,est,hi:est==='trabajo'?I:'',hs:est==='trabajo'?O:''})})}
   return {W,regs}}
-async function importarExcel(){const f=(await pickFile('.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))[0];if(!f)return false;
+async function importarExcel(pr){const f=(await (pr||pickFile(XLSX_ACCEPT)))[0];if(!f)return false;
+  if(!/\.xlsx$/i.test(f.name)){toast(/\.xls$/i.test(f.name)?'Ese archivo es .xls antiguo: ábrelo en Excel y guárdalo como .xlsx':'Elige el archivo de Excel (.xlsx) de la plantilla',true);return false}
   try{toast('Leyendo Excel…');const {W,regs}=parsePlantilla(await readXlsx(f));if(!regs.length&&!W.length)throw new Error('El archivo no tiene datos');
     const fs=regs.map(r=>r.f).sort(),nt=regs.filter(r=>r.est==='trabajo').length;
     if(!(await confirmA('Importar Excel','<b>'+W.length+' personas</b> y <b>'+nf(regs.length)+' días</b> ('+nt+' trabajados)'+(fs.length?' del '+fRango(fs[0],fs[fs.length-1]):'')+'.<br>Si una persona ya existe (misma cédula o nombre) se actualiza; los días que ya tengas registrados en esas fechas se reemplazan.','Importar')))return false;
@@ -952,14 +971,16 @@ async function importarExcel(){const f=(await pickFile('.xlsx,application/vnd.op
 async function setNombre(){const n=await ask({title:'Tu nombre',body:'Así te saluda la app y así queda en los registros.',input:{label:'Nombre',value:SET.nombre,placeholder:'Ej. Jesús Vélez'},ok:'Guardar'});if(n===null)return;SET.nombre=n.trim();await saveSet();toast('Nombre guardado')}
 function openAbout(){ask({title:'Jornada · Control de horas',body:'Versión '+APP_VER+'<br>Control de ingreso, salida y horas de la cuadrilla, sin conexión: los datos se guardan solo en este teléfono.<br><br>Aplicación desarrollada por<br><b>Junior Velez</b><br>Telf: 0998611246',ok:'Cerrar',noCancel:true})}
 function decorate(){const P=(sel,n)=>{const b=document.querySelector(sel);if(b&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ic(n))};
-  $('btnMenu').innerHTML=ic('menu',1);P('#tb-hoy','sun');P('#tb-sem','cal');P('#tb-per','users');P('#tb-res','chart');P('#tb-inf','file')}
+  $('btnMenu').innerHTML=ic('menu',1);P('#tb-hoy','sun');P('#tb-sem','cal');P('#tb-per','users');P('#tb-res','chart');P('#tb-inf','cog')}
 function bienvenida(){document.querySelector('nav.tabs').style.display='none';$('appTitle').textContent='Control de jornada';$('ubDay').textContent='Horas de la cuadrilla';
   $('t-hoy').innerHTML='<div class="card"><h2>Bienvenido</h2><p class="mut" style="font-size:15px">Registra el ingreso y la salida de tu cuadrilla, calcula las horas, las extras y saca el reporte. Para empezar, importa tu Excel de horas (la plantilla <b>Control_Horas_Trabajadas.xlsx</b>) o restaura un respaldo.</p>'+
     '<div class="fg" style="margin-top:10px">'+fld('wNom','Tu nombre',SET.nombre,{ph:'Ej. Jesús Vélez'})+fld('wPro','Proyecto o cuadrilla',SET.proyecto)+'</div>'+
     '<div class="ma l" style="margin-top:14px"><button class="btn primary" onclick="primerUso(\'xlsx\')">'+ic('file')+'Importar mi Excel</button><button class="btn" onclick="primerUso(\'json\')">'+ic('up')+'Restaurar respaldo</button><button class="btn" onclick="primerUso(\'vacio\')">Empezar en blanco</button></div></div>'+
     '<div class="card"><h2>Cómo funciona</h2><div class="kv"><span>Sin internet</span><b>Todo se guarda en el teléfono</b></div><div class="kv"><span>Marcar</span><b>Ingreso y salida con la hora del celular</b></div><div class="kv"><span>Cálculo</span><b>Ordinarias, suplementarias y extraordinarias</b></div><div class="kv"><span>Reportes</span><b>Excel, PDF y resumen por WhatsApp</b></div><div class="kv"><span>Respaldo</span><b>Una vez por semana</b></div></div>'}
-async function primerUso(m){const n=val('wNom'),p=val('wPro');if(n)SET.nombre=n;if(p)SET.proyecto=p;await saveSet();
-  if(m==='xlsx'){await importarExcel();return}if(m==='json'){await restaurar();return}
+async function primerUso(m){/* el selector de archivos se abre primero: Safari (iPhone/Mac) lo bloquea si antes hay una espera */
+  const pr=m==='xlsx'?pickFile(XLSX_ACCEPT):m==='json'?pickFile(JSON_ACCEPT):null;
+  const n=val('wNom'),p=val('wPro');if(n)SET.nombre=n;if(p)SET.proyecto=p;await saveSet();
+  if(m==='xlsx'){await importarExcel(pr);return}if(m==='json'){await restaurar(pr);return}
   SET.iniciado=true;await saveSet();document.querySelector('nav.tabs').style.display='';setTab('per')}
 async function init(){decorate();
   try{await IDB.open()}catch(e){hideLoad();document.body.classList.remove('loading');$('t-hoy').innerHTML='<div class="card"><h2>No se pudo abrir el almacenamiento</h2><p class="mut">Este navegador no permite guardar datos (¿modo incógnito?). Ábrela en Chrome o Safari normal.</p></div>';return}
